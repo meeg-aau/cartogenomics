@@ -50,6 +50,10 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# Django's "same-origin" default hides the Referer from other sites, and
+# OpenStreetMap blocks map tile requests that arrive without one.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
 ROOT_URLCONF = "cartogenomics.urls"
 
 TEMPLATES = [
