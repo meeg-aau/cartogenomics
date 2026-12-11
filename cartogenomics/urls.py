@@ -17,8 +17,16 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import TemplateView
+from samplesift.django.api import api as samplesift_api
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("rocrate/", include("rocrates.urls")),
+    path(
+        "map/",
+        TemplateView.as_view(template_name="samples/map.html"),
+        name="sample_map",
+    ),
+    path("samplesift/", samplesift_api.urls),
 ]

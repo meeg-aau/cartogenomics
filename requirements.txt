@@ -9,3 +9,5 @@ reverse_geocode>=1.6
 python-dotenv>=1.0
 gunicorn>=21.0
 rocrate>=0.9
+# sample map at /map/ - needs Python 3.12+
+samplesift[django]==0.1.2

@@ -14,7 +14,7 @@ def get_accession_type(acc: str) -> Optional[str]:
 
 class ENAClient:
     def __init__(self, api_config: config.ENAConfig = None):
-        self.config = api_config
+        self.config = api_config or config.ENAConfig()
 
     def get_request(self, data: Dict[str, Any]) -> List[Dict[str, Any]]:
         retry = 0
